@@ -15,11 +15,11 @@ const TOTAL = SCENE_ORDER.length;
 
 /* ── DATOS DE HOTSPOTS (escena 4) ────────────── */
 const PANEL_DATA = [
-  { src: 'assets/photos/carta-2.jpg',       label: 'Panel superior',  text: '«Un deseo para el futuro»' },
-  { src: 'assets/photos/luna-panel.jpg',    label: 'Panel izquierdo', text: 'La luna' },
-  { src: 'assets/photos/carta-1.jpg',       label: 'Panel inferior',  text: '«Esta Navidad»' },
-  { src: 'assets/photos/caja-abierta.jpg',  label: 'Panel derecho',   text: 'Decoración' },
-  { src: 'assets/photos/anillos-abiertos.jpg', label: 'Centro',       text: 'La cajita con los anillos' },
+  { src: 'Carta 2 real.jpeg',      label: 'Panel superior',  text: '«Un deseo para el futuro»' },
+  { src: 'Luna real.jpeg',         label: 'Panel izquierdo', text: 'La luna' },
+  { src: 'Carta 1 real.jpeg',      label: 'Panel inferior',  text: '«Esta Navidad»' },
+  { src: 'Caja abierta.jpeg',      label: 'Panel derecho',   text: 'Decoración' },
+  { src: 'Anillos abiertos.jpeg',  label: 'Centro',          text: 'La cajita con los anillos' },
 ];
 
 /* ── ESTADO GLOBAL ───────────────────────────── */
@@ -442,24 +442,9 @@ function dboxReset() {
    DATOS DE LOS PANELES DIGITALES (array para navegación)
 ══════════════════════════════════════════════ */
 const DBOX_DIGITAL_PANELS = [
-  { 
-    id: 'front',
-    src: 'assets/photos/card-1.jpg', 
-    label: 'Carta 1', 
-    text: 'Esta Navidad · Para ti'
-  },
-  { 
-    id: 'back',
-    src: 'assets/photos/card-2.jpg', 
-    label: 'Carta 2', 
-    text: 'Un deseo para el futuro'
-  },
-  { 
-    id: 'left',
-    src: 'assets/photos/luna-digital.jpg', 
-    label: 'Panel', 
-    text: 'La Luna · Te amo'
-  }
+  { id: 'front', src: 'Carta 1.jpg',          label: 'Carta 1', text: 'Esta Navidad · Para ti' },
+  { id: 'back',  src: 'Carta 2.jpg',          label: 'Carta 2', text: 'Un deseo para el futuro' },
+  { id: 'left',  src: 'Luna.jpeg',            label: 'Panel',   text: 'La Luna · Te amo' }
 ];
 
 let currentDigitalPanelIndex = 0;
