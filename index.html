@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GOKUMONKYO</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+  <div id="flash-overlay"></div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="progress-label"></div>
+  <div id="nav-hint">
+    <span class="nav-key">←</span>
+    <span class="nav-key">Pulsa / →</span>
+  </div>
+
+  <!-- MÚSICA AMBIENTAL (no autoplay) -->
+  <audio id="ambient-audio" loop preload="metadata">
+    <source src="assets/audio/ambient.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <!-- VOZ FINAL (escena 9) -->
+  <audio id="voice-audio" preload="auto">
+    <source src="assets/audio/voz-final.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <!-- CONTROL DE MÚSICA -->
+  <button id="audio-btn" aria-label="Reproducir música" title="Música ambiental">
+    <span id="audio-icon">♪</span>
+  </button>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 1 — BIENVENIDA
+       Pantalla editorial · íntima · personal
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-1">
+    <div class="scene-inner layout-welcome">
+
+      <div id="s1-glitch"></div>
+
+      <!-- Nombre y subtítulo mínimo -->
+      <div id="s1-name-block">
+        <p id="s1-eyebrow">Una pequeña sorpresa</p>
+        <h1 id="s1-title" aria-label="Gokumonkyo">
+          <span class="letter">G</span><span class="letter">O</span><span
+          class="letter">K</span><span class="letter">U</span><span
+          class="letter">M</span><span class="letter">O</span><span
+          class="letter">N</span><span class="letter">K</span><span
+          class="letter">Y</span><span class="letter">O</span>
+        </h1>
+      </div>
+
+      <!-- Bloque central: frase + foto + texto -->
+      <div id="s1-center">
+
+        <p id="s1-headline">Hay algo que quiero mostrarte</p>
+
+        <!-- Fotografía real de la caja como protagonista -->
+        <div id="s1-photo-reveal">
+          <div class="cinematic-frame s1-photo-frame frame-landscape" id="s1-frame">
+            <img src="assets/photos/caja-cerrada.jpg"
+                 alt="La caja Gokumonkyo"
+                 class="kb-zoom" id="s1-img"/>
+            <div class="frame-vignette s1-vignette"></div>
+          </div>
+        </div>
+
+        <p id="s1-sub">Preparé esto para ti. Y aunque cabe en una caja,<br>hay muchas cosas que quiero que descubras.</p>
+
+      </div>
+
+      <!-- Pie: tagline + botón + nota -->
+      <footer id="s1-footer">
+        <p id="s1-tagline">Un regalo · Una historia · Muchos detalles</p>
+        <button id="s1-cta-btn">Descubrir mi regalo</button>
+        <p id="s1-note">Tómate tu tiempo</p>
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 1B — CARTA DE INTENCIÓN
+       El texto personal antes de comenzar
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-1b">
+    <div class="scene-inner layout-letter">
+
+      <div id="s1b-deco-top">
+        <span class="s1b-heart">♥</span>
+        <span class="s1b-line"></span>
+        <span class="s1b-heart">♥</span>
+      </div>
+
+      <div id="s1b-text">
+        <p class="s1b-para" id="s1b-p1">
+          Quería hacerte algo completamente a mano.<br>
+          Desde el principio tenía varias ideas de cómo quería<br>
+          que quedara, pero llevarlas a cabo fue otra historia <em class="s1b-laugh">jaja</em>.
+        </p>
+        <p class="s1b-para" id="s1b-p2">
+          Hubo cosas que intenté dibujar y no me salieron como esperaba,<br>
+          otras que tuve que repetir y algunas que terminé haciendo<br>
+          de una manera diferente a la que había imaginado.
+        </p>
+        <p class="s1b-para" id="s1b-p3">
+          Aun así, quería que este regalo tuviera algo hecho por mí en cada parte.<br>
+          No quería simplemente comprar algo y entregártelo;<br>
+          quería dedicarle tiempo, probar cosas nuevas<br>
+          y hacer algo que fuera realmente mío para compartir contigo.
+        </p>
+        <p class="s1b-para s1b-closing" id="s1b-p4">
+          Así que, después de varios intentos, cambios<br>
+          y algún que otro problema...
+          <span class="s1b-reveal">terminé creando esto.</span>
+        </p>
+      </div>
+
+      <div id="s1b-deco-bot">
+        <span class="s1b-heart">♥</span>
+        <span class="s1b-line"></span>
+        <span class="s1b-heart">♥</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 2 — LA CAJA EN DETALLE
+       Solo la foto y el contexto necesario
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-2">
+    <div class="scene-inner layout-s2">
+
+      <div id="s2-text-block">
+        <p class="scene-label" id="s2-label">Una caja hecha a mano</p>
+        <h2 class="scene-heading" id="s2-heading">La Caja<br>Gokumonkyo</h2>
+        <p id="s2-body">Cinco piezas de cartón. Cuatro paneles.<br>
+        Una cajita en el centro. Construida desde cero,<br>
+        pensando en ti.</p>
+      </div>
+
+      <div id="s2-photo-block">
+        <div class="cinematic-frame frame-landscape" id="s2-frame">
+          <img src="assets/photos/caja-cerrada.jpg"
+               alt="La caja Gokumonkyo cerrada"
+               class="kb-pan"/>
+          <div class="frame-vignette"></div>
+          <div class="frame-corner fc-tl"></div>
+          <div class="frame-corner fc-tr"></div>
+          <div class="frame-corner fc-bl"></div>
+          <div class="frame-corner fc-br"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 3 — LA TRANSFORMACIÓN
+       Frase · 2D → 3D → foto real abierta
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-3">
+    <div class="scene-inner layout-transform">
+
+      <blockquote id="s3-quote">
+        <p id="s3-line1">¿Sabías que tengo el poder</p>
+        <p id="s3-line2">de pasar del <em class="em-2d">2D</em> al <em class="em-3d">3D</em>?</p>
+        <p id="s3-line3">— y del <em class="em-3d">3D</em> de vuelta al <em class="em-2d">2D</em> —</p>
+      </blockquote>
+
+      <!-- El stage de transformación -->
+      <div id="s3-stage">
+
+        <!-- Estado A: representación plana 2D -->
+        <div id="s3-state-2d" class="transform-state state-active">
+          <div class="box2d-repr">
+            <div class="b2r-lid"></div>
+            <div class="b2r-body">
+              <div class="b2r-line"></div>
+              <div class="b2r-line short"></div>
+            </div>
+            <div class="b2r-shadow"></div>
+          </div>
+          <p class="state-label em-2d">2D</p>
+        </div>
+
+        <!-- Estado B: volumen 3D CSS -->
+        <div id="s3-state-3d" class="transform-state">
+          <div class="box3d-stage">
+            <div class="box3d">
+              <div class="b3f b3-front"><div class="b3-scan"></div></div>
+              <div class="b3f b3-back"></div>
+              <div class="b3f b3-left"></div>
+              <div class="b3f b3-right"></div>
+              <div class="b3f b3-top"></div>
+              <div class="b3f b3-bottom"></div>
+            </div>
+          </div>
+          <p class="state-label em-3d">3D</p>
+        </div>
+
+        <!-- Estado C: foto real de la caja abierta -->
+        <div id="s3-state-real" class="transform-state">
+          <div class="cinematic-frame frame-wide" id="s3-real-frame">
+            <img src="assets/photos/caja-abierta.jpg"
+                 alt="Gokumonkyo desplegada"
+                 class="kb-zoom-out"/>
+            <div class="frame-vignette"></div>
+            <div class="reveal-caption">
+              <span class="rc-pill">REAL</span>
+              <span class="rc-text">Los cuatro paneles desplegados</span>
+            </div>
+          </div>
+          <p class="state-label" style="color:var(--green-l)">Real</p>
+        </div>
+
+      </div><!-- /s3-stage -->
+
+      <p id="s3-hint" class="scene-cta">Pulsa para ver la transformación</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 3B — LA CAJA DIGITAL INTERACTIVA
+       Mundo 3D · apertura animada · cuatro paneles
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-3b">
+    <div class="scene-inner layout-dbox">
+
+      <div id="dbox-header">
+        <p class="scene-label">Mundo 3D</p>
+        <h2 class="scene-heading" id="dbox-heading">La caja digital</h2>
+      </div>
+
+      <!-- Stage de perspectiva 3D -->
+      <div id="dbox-stage">
+
+        <!-- La caja interactiva completa -->
+        <div id="dbox" class="dbox-closed">
+
+          <!-- TAPA (se levanta al abrir) -->
+          <div id="dbox-lid">
+            <div class="dbox-lid-face lid-top"></div>
+            <div class="dbox-lid-face lid-front"></div>
+            <div class="dbox-lid-face lid-back"></div>
+            <div class="dbox-lid-face lid-left"></div>
+            <div class="dbox-lid-face lid-right"></div>
+          </div>
+
+          <!-- BASE de la caja -->
+          <div id="dbox-base">
+
+            <!-- Fondo interior -->
+            <div id="dbox-base-bottom">
+              <div class="base-inner-deco">
+                <span class="bid-glyph">⬡</span>
+              </div>
+            </div>
+
+            <!-- Paredes fijas de la base -->
+            <div class="base-wall bw-front"></div>
+            <div class="base-wall bw-back"></div>
+            <div class="base-wall bw-left"></div>
+            <div class="base-wall bw-right"></div>
+
+            <!-- PANEL FRONTAL (carta 1 · Esta Navidad) -->
+            <div class="dbox-panel panel-front" id="dp-front">
+              <div class="dp-inner">
+                <div class="dp-content">
+                  <div class="dp-star">★</div>
+                  <p class="dp-title">Esta Navidad</p>
+                  <div class="dp-rule"></div>
+                  <p class="dp-text">«para ti»</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL TRASERO (carta 2 · Un deseo) -->
+            <div class="dbox-panel panel-back" id="dp-back">
+              <div class="dp-inner">
+                <div class="dp-content">
+                  <div class="dp-rings">
+                    <span class="dp-ring dpgold"></span>
+                    <span class="dp-ring dplila"></span>
+                  </div>
+                  <p class="dp-title">Un deseo</p>
+                  <p class="dp-text">para el futuro</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL IZQUIERDO (luna) -->
+            <div class="dbox-panel panel-left" id="dp-left">
+              <div class="dp-inner">
+                <div class="dp-content">
+                  <div class="dp-moon-big">☽</div>
+                  <div class="dp-stars-row">✦ ✦ ✦</div>
+                  <p class="dp-title" style="color:var(--lila-l)">La luna</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CAJITA CENTRAL -->
+            <div id="dbox-center">
+              <div id="dbox-center-box">
+                <div class="dcb-face dcb-front"></div>
+                <div class="dcb-face dcb-back"></div>
+                <div class="dcb-face dcb-left"></div>
+                <div class="dcb-face dcb-right"></div>
+                <div class="dcb-face dcb-top"></div>
+                <div class="dcb-face dcb-bottom"></div>
+              </div>
+              <div id="dbox-rings-reveal">
+                <span class="dcr dcr-gold">◎</span>
+                <span class="dcr dcr-lila">◎</span>
+              </div>
+            </div>
+
+          </div><!-- /dbox-base -->
+        </div><!-- /dbox -->
+
+      </div><!-- /dbox-stage -->
+
+      <!-- Controles de la caja -->
+      <div id="dbox-controls">
+        <button id="dbox-btn-open"  class="dbox-btn">Abrir la caja</button>
+        <button id="dbox-btn-reset" class="dbox-btn dbox-btn-sec" style="display:none">Cerrar</button>
+      </div>
+
+      <p id="dbox-hint" class="scene-cta">Pulsa el botón para abrir</p>
+
+      <!-- Modal de detalle del panel (como escena 4) -->
+      <div id="dbox-panel-detail" class="hidden">
+        <button id="dbox-panel-close" aria-label="Cerrar">✕</button>
+        <div class="cinematic-frame frame-portrait" id="dbox-panel-frame">
+          <img id="dbox-panel-img" src="" alt=""/>
+          <div class="frame-vignette"></div>
+          <div class="reveal-caption" id="dbox-panel-caption">
+            <span class="rc-pill">Panel</span>
+            <span class="rc-text" id="dbox-panel-text"></span>
+          </div>
+        </div>
+        <!-- Navegación entre paneles digitales -->
+        <div class="layer-nav" id="dbox-panel-nav">
+          <button class="dim-btn" id="dbox-panel-prev">‹</button>
+          <div class="dim-dots" id="dbox-panel-dots"></div>
+          <button class="dim-btn" id="dbox-panel-next">›</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 4 — LA CAJA DESPLEGADA
+       Vista completa · cada panel con su foto
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-4">
+    <div class="scene-inner layout-panels">
+
+      <p class="scene-label">Los cuatro paneles</p>
+
+      <!-- Vista principal: foto completa de la caja abierta -->
+      <div id="s4-main">
+        <div class="cinematic-frame frame-wide" id="s4-main-frame">
+          <img src="assets/photos/caja-abierta.jpg"
+               alt="Gokumonkyo desplegada en cruz"
+               class="kb-pan-slow"/>
+          <div class="frame-vignette dark-vignette"></div>
+          <!-- Hotspots sobre cada panel -->
+          <div class="hotspot hs-top"    data-panel="0" title="Carta 2 · Un deseo">↑</div>
+          <div class="hotspot hs-left"   data-panel="1" title="Panel · Luna">←</div>
+          <div class="hotspot hs-bottom" data-panel="2" title="Carta 1 · Esta Navidad">↓</div>
+          <div class="hotspot hs-right"  data-panel="3" title="Panel · Árbol">→</div>
+          <div class="hotspot hs-center" data-panel="4" title="Centro · La cajita">◎</div>
+        </div>
+      </div>
+
+      <!-- Panel de detalle al hacer clic en hotspot -->
+      <div id="s4-detail" class="hidden">
+        <button id="s4-close" aria-label="Cerrar">✕</button>
+        <div class="cinematic-frame frame-portrait" id="s4-detail-frame">
+          <img id="s4-detail-img" src="" alt=""/>
+          <div class="frame-vignette"></div>
+          <div class="reveal-caption" id="s4-detail-caption">
+            <span class="rc-pill">Panel</span>
+            <span class="rc-text" id="s4-detail-text"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="scene-cta" id="s4-cta">Toca un panel para explorarlo · pulsa para continuar</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 4B — CUARTA CARA DIGITAL
+       Cosas que hice pensando en ti
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-4b">
+    <div class="scene-inner layout-handmade">
+
+      <div id="hm-intro">
+        <p class="scene-label">La cuarta cara</p>
+        <h2 class="scene-heading" id="hm-title">Cosas que hice pensando en ti</h2>
+        <p class="hm-preface" id="hm-preface">
+          Hay algunas cosas que todavía no te había mostrado.<br>
+          Pequeñas creaciones que hice con mis propias manos<br>
+          y que, por distintas razones, se quedaron esperando su momento.
+        </p>
+      </div>
+
+      <!-- Las cuatro categorías -->
+      <div id="hm-grid">
+
+        <!-- ESTRELLAS -->
+        <div class="hm-card" id="hmc-stars" data-index="0">
+          <div class="hmc-inner">
+            <div class="hmc-illustration star-illus">
+              <div class="star-5 s5-gold"></div>
+              <div class="star-5 s5-sm s5-left"></div>
+              <div class="star-5 s5-sm s5-right"></div>
+              <div class="star-trail"></div>
+            </div>
+            <div class="hmc-info">
+              <p class="hmc-title">Estrellas</p>
+              <p class="hmc-desc">Manualidades de papel con forma de estrella que fui haciendo en distintos momentos. Cada una tardó su tiempo.</p>
+            </div>
+          </div>
+          <div class="hmc-glow"></div>
+        </div>
+
+        <!-- CALENDARIOS -->
+        <div class="hm-card" id="hmc-cal" data-index="1">
+          <div class="hmc-inner">
+            <div class="hmc-illustration cal-illus">
+              <div class="cal-body">
+                <div class="cal-header"></div>
+                <div class="cal-grid">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span class="cal-mark"></span><span></span>
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="cal-ring cal-ring-left"></div>
+              <div class="cal-ring cal-ring-right"></div>
+            </div>
+            <div class="hmc-info">
+              <p class="hmc-title">Calendarios</p>
+              <p class="hmc-desc">Calendarios que preparé a mano. Algunos llegaron a ser regalos; otros nunca encontraron el momento de serlo.</p>
+            </div>
+          </div>
+          <div class="hmc-glow"></div>
+        </div>
+
+        <!-- FLORES -->
+        <div class="hm-card" id="hmc-flowers" data-index="2">
+          <div class="hmc-inner">
+            <div class="hmc-illustration flower-illus">
+              <div class="flower flower-center">
+                <div class="petal p1"></div><div class="petal p2"></div>
+                <div class="petal p3"></div><div class="petal p4"></div>
+                <div class="petal p5"></div><div class="petal p6"></div>
+                <div class="flower-core"></div>
+              </div>
+              <div class="flower flower-sm fl-left">
+                <div class="petal p1"></div><div class="petal p2"></div>
+                <div class="petal p3"></div><div class="petal p4"></div>
+                <div class="petal p5"></div><div class="petal p6"></div>
+                <div class="flower-core"></div>
+              </div>
+              <div class="flower-stem"></div>
+              <div class="flower-leaf leaf-l"></div>
+              <div class="flower-leaf leaf-r"></div>
+            </div>
+            <div class="hmc-info">
+              <p class="hmc-title">Flores</p>
+              <p class="hmc-desc">Distintas flores de papel o tela que hice en diferentes épocas. Cada una tiene su propia forma de existir.</p>
+            </div>
+          </div>
+          <div class="hmc-glow"></div>
+        </div>
+
+        <!-- COSAS DE JUEGOS -->
+        <div class="hm-card" id="hmc-games" data-index="3">
+          <div class="hmc-inner">
+            <div class="hmc-illustration games-illus">
+              <div class="pokeball">
+                <div class="pb-top"></div>
+                <div class="pb-line"></div>
+                <div class="pb-btn"></div>
+                <div class="pb-bottom"></div>
+              </div>
+              <div class="pixel-star ps-1"></div>
+              <div class="pixel-star ps-2"></div>
+              <div class="pixel-star ps-3"></div>
+            </div>
+            <div class="hmc-info">
+              <p class="hmc-title">Cosas de juegos</p>
+              <p class="hmc-desc">Creaciones relacionadas con los juegos que nos gustan. Objetos pequeños inspirados en algo nuestro.</p>
+            </div>
+          </div>
+          <div class="hmc-glow"></div>
+        </div>
+
+      </div><!-- /hm-grid -->
+
+      <!-- Cierre -->
+      <p class="hm-closing" id="hm-closing">
+        «Quizá nunca lleguen a salir de donde están guardadas,<br>
+        pero ahora al menos sabes que existieron».
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 5 — CARTA 1: ESTA NAVIDAD
+       Representación 3D → foto física real
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-5">
+    <div class="scene-inner layout-card-reveal">
+
+      <div class="dim-header">
+        <span class="dim-pill pill-3d">3D</span>
+        <span class="dim-arr">→</span>
+        <span class="dim-pill pill-digital">Digital</span>
+        <span class="dim-arr">→</span>
+        <span class="dim-pill pill-real">Real</span>
+      </div>
+      <h2 class="scene-heading">Esta Navidad</h2>
+
+      <div id="s5-stage" class="card-stage">
+
+        <!-- Capa 3D: carta con volumen -->
+        <div class="card-layer layer-active" id="s5-l3d">
+          <div class="card3d-wrap">
+            <div class="card3d card3d-warm">
+              <div class="c3-front warm-front">
+                <div class="c3-deco-top">★</div>
+                <p class="c3-title">Esta Navidad</p>
+                <div class="c3-rule"></div>
+                <p class="c3-excerpt">«No quería que esta Navidad pasara como cualquier otra…»</p>
+                <div class="c3-corners">
+                  <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                </div>
+              </div>
+              <div class="c3-back"></div>
+              <div class="c3-side c3-left"></div>
+              <div class="c3-side c3-right"></div>
+              <div class="c3-side c3-top"></div>
+              <div class="c3-side c3-bottom"></div>
+            </div>
+          </div>
+          <p class="layer-caption">Por qué fue creada: cada detalle es una intención.</p>
+        </div>
+
+        <!-- Capa digital: diseño impreso (vertical 2:3) -->
+        <div class="card-layer" id="s5-ldigital">
+          <div class="cinematic-frame frame-portrait frame-warm digital-reveal" id="s5-digital-frame">
+            <img src="assets/photos/card-1.jpg"
+                 alt="Diseño digital de la carta Esta Navidad"
+                 class="kb-zoom"/>
+            <div class="frame-vignette warm-vignette"></div>
+            <div class="frame-corner fc-tl warm-corner"></div>
+            <div class="frame-corner fc-tr warm-corner"></div>
+            <div class="frame-corner fc-bl warm-corner"></div>
+            <div class="frame-corner fc-br warm-corner"></div>
+            <div class="reveal-caption">
+              <span class="rc-pill">Digital</span>
+              <span class="rc-text">El diseño de la carta</span>
+            </div>
+          </div>
+          <p class="layer-caption">Así es como la carta existe en esta dimensión.</p>
+        </div>
+
+        <!-- Capa real: foto física escrita a mano (horizontal 4:3) -->
+        <div class="card-layer" id="s5-lreal">
+          <div class="cinematic-frame frame-card-h frame-warm" id="s5-frame">
+            <img src="assets/photos/carta-1.jpg"
+                 alt="Carta Esta Navidad escrita a mano"
+                 class="kb-zoom"/>
+            <div class="frame-vignette warm-vignette"></div>
+            <div class="frame-corner fc-tl warm-corner"></div>
+            <div class="frame-corner fc-tr warm-corner"></div>
+            <div class="frame-corner fc-bl warm-corner"></div>
+            <div class="frame-corner fc-br warm-corner"></div>
+            <div class="reveal-caption">
+              <span class="rc-pill" style="border-color:var(--green-l);color:var(--green-l)">Real</span>
+              <span class="rc-text">Escrita a mano, en el panel inferior</span>
+            </div>
+          </div>
+          <p class="layer-caption">«Feliz Navidad, my love. Que bonito es tenerte en mi mundo.»</p>
+        </div>
+
+      </div>
+
+      <div class="layer-nav">
+        <button class="dim-btn" id="s5-prev">‹</button>
+        <div class="dim-dots" id="s5-dots"></div>
+        <button class="dim-btn" id="s5-next">›</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 6 — CARTA 2: UN DESEO PARA EL FUTURO
+       3D → foto física real
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-6">
+    <div class="scene-inner layout-card-reveal">
+
+      <div class="dim-header">
+        <span class="dim-pill pill-3d">3D</span>
+        <span class="dim-arr">→</span>
+        <span class="dim-pill pill-real">Real</span>
+      </div>
+      <h2 class="scene-heading">Un deseo para el futuro</h2>
+
+      <div id="s6-stage" class="card-stage">
+
+        <!-- Capa 3D -->
+        <div class="card-layer layer-active" id="s6-l3d">
+          <div class="card3d-wrap">
+            <div class="card3d card3d-blue">
+              <div class="c3-front blue-front">
+                <div class="c3-rings-deco">
+                  <span class="crd crd-gold"></span>
+                  <span class="crd crd-lila"></span>
+                </div>
+                <p class="c3-title" style="color:var(--gold-l)">Un deseo</p>
+                <div class="c3-rule" style="background:rgba(201,168,76,.4)"></div>
+                <p class="c3-excerpt">«Ojalá nos queden muchísimas historias por escribir…»</p>
+              </div>
+              <div class="c3-back"></div>
+              <div class="c3-side c3-left"></div>
+              <div class="c3-side c3-right"></div>
+              <div class="c3-side c3-top"></div>
+              <div class="c3-side c3-bottom"></div>
+            </div>
+          </div>
+          <p class="layer-caption">Una promesa guardada para el futuro.</p>
+        </div>
+
+        <!-- Capa real -->
+        <div class="card-layer" id="s6-lreal">
+          <div class="cinematic-frame frame-card-h frame-blue" id="s6-frame">
+            <img src="assets/photos/carta-2.jpg"
+                 alt="Carta Un deseo para el futuro"
+                 class="kb-zoom"/>
+            <div class="frame-vignette blue-vignette"></div>
+            <div class="frame-corner fc-tl blue-corner"></div>
+            <div class="frame-corner fc-tr blue-corner"></div>
+            <div class="frame-corner fc-bl blue-corner"></div>
+            <div class="frame-corner fc-br blue-corner"></div>
+            <div class="reveal-caption">
+              <span class="rc-pill" style="border-color:var(--green-l);color:var(--green-l)">Real</span>
+              <span class="rc-text">Escrita a mano, en el panel superior</span>
+            </div>
+          </div>
+          <p class="layer-caption">«Estos 2 anillos representan un deseo, una ilusión y una pequeña promesa. Te amo.»</p>
+        </div>
+
+      </div>
+
+      <div class="layer-nav">
+        <button class="dim-btn" id="s6-prev">‹</button>
+        <div class="dim-dots" id="s6-dots"></div>
+        <button class="dim-btn" id="s6-next">›</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 7 — LOS ANILLOS
+       Cajita cerrada → abierta → anillos dentro
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-7">
+    <div class="scene-inner layout-rings">
+
+      <p class="scene-label">El centro de todo</p>
+      <h2 class="scene-heading" id="s7-heading">Los dos anillos</h2>
+
+      <div id="s7-stage">
+
+        <!-- Estado 1: cajita abierta con los anillos (horizontal 4:3) -->
+        <div class="ring-layer layer-active" id="s7-l1">
+          <div class="cinematic-frame frame-rings-h" id="s7-f1">
+            <img src="assets/photos/anillos-abiertos.jpg"
+                 alt="Cajita con los anillos"
+                 class="kb-zoom"/>
+            <div class="frame-vignette green-vignette"></div>
+            <div class="reveal-caption rc-bottom">
+              <span class="rc-pill" style="color:var(--green-l);border-color:var(--green-l)">Cajita</span>
+              <span class="rc-text">Los anillos dentro de su estuche</span>
+            </div>
+          </div>
+          <p class="layer-caption">Guardados en el centro de la caja, esperando ser descubiertos.</p>
+        </div>
+
+        <!-- Estado 2: anillos cerrados (vertical 3:4) -->
+        <div class="ring-layer" id="s7-l2">
+          <div class="cinematic-frame frame-rings-v" id="s7-f2">
+            <img src="assets/photos/anillos-cerrados.jpg"
+                 alt="Los dos anillos simbólicos"
+                 class="kb-pan"/>
+            <div class="frame-vignette gold-vignette"></div>
+            <div class="reveal-caption rc-bottom">
+              <span class="rc-pill">Anillos</span>
+              <span class="rc-text">Un deseo · Una ilusión · Una promesa</span>
+            </div>
+          </div>
+          <p class="layer-caption">No son una pregunta ni una obligación. Son una forma de imaginarte en el futuro.</p>
+        </div>
+
+        <!-- Estado 3: representación simbólica 2D con texto -->
+        <div class="ring-layer" id="s7-l3">
+          <div class="rings-symbolic">
+            <div class="ring-sym rg-gold">
+              <span class="rs-inner">◎</span>
+            </div>
+            <div class="ring-sym rg-lila">
+              <span class="rs-inner">◎</span>
+            </div>
+            <p class="rings-meaning">Un deseo · Una ilusión · Una promesa</p>
+          </div>
+          <p class="layer-caption">Dos anillos que contienen algo que todavía no tiene nombre exacto.</p>
+        </div>
+
+      </div><!-- /s7-stage -->
+
+      <div class="layer-nav">
+        <button class="dim-btn" id="s7-prev">‹</button>
+        <div class="dim-dots" id="s7-dots"></div>
+        <button class="dim-btn" id="s7-next">›</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 8 — EL SIGNIFICADO
+       Panel luna como fondo · texto narrativo
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-8">
+    <div class="scene-inner layout-meaning">
+
+      <!-- Luna como fondo visual atmosférico -->
+      <div id="s8-bg-photo">
+        <img src="assets/photos/luna-panel.jpg"
+             alt="Panel de la luna"
+             class="bg-parallax" id="s8-moon"/>
+        <div class="bg-overlay"></div>
+      </div>
+
+      <div id="s8-text">
+        <p class="meaning-line" id="m1">Hay algo que no cabe dentro de estas cartas.</p>
+        <p class="meaning-line" id="m2">Cada pieza, cada detalle y cada pequeño mecanismo<br>fue pensado para formar algo más que un regalo.</p>
+        <p class="meaning-line" id="m3">Quería crear una experiencia que pudieras descubrir poco a poco,<br>como si estuvieras atravesando distintas dimensiones.</p>
+        <p class="meaning-line" id="m4">Gokumonkyo nació de una idea sencilla:<br>quería darte algo que no existiera solamente en una pantalla<br>ni se quedara únicamente en un objeto.</p>
+        <p class="meaning-line meaning-gold" id="m5">Quería reunir ambas cosas y convertirlas<br>en una pequeña parte de nuestra historia.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ESCENA 9 — EL FINAL
+       Partículas · frase · dedicatoria
+  ═════════════════════════════════════════════ -->
+  <section class="scene" id="scene-9">
+    <div class="scene-inner layout-ending">
+
+      <p id="s9-quote">
+        «Hay cosas que pueden existir en una pantalla,<br>
+        pero otras merecen existir en tus manos».
+      </p>
+
+      <div id="s9-divider"></div>
+
+      <div id="s9-dedication">
+        <p id="s9-ded-for">— Para ti —</p>
+
+        <!-- Reproductor de voz -->
+        <div id="voice-player">
+          <button id="voice-play-btn" aria-label="Escuchar mensaje de voz">
+            <span id="voice-play-icon">▶</span>
+          </button>
+          <div id="voice-track">
+            <div id="voice-progress-bar" role="progressbar">
+              <div id="voice-progress-fill"></div>
+            </div>
+            <span id="voice-time">0:00</span>
+          </div>
+          <p id="voice-label">Escucha mi mensaje</p>
+        </div>
+
+      </div>
+
+      <p id="s9-sig">GOKUMONKYO · Navidad 2026</p>
+
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
